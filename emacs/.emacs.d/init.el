@@ -51,6 +51,14 @@
 (global-auto-revert-mode 1)
 (add-to-list 'completion-styles 'substring)
 
+;; annoying mac 27.x errors
+;; Work around libgccjit macOS deployment target detection.
+(when (eq system-type 'darwin)
+  (setenv "MACOSX_DEPLOYMENT_TARGET"
+          (or (getenv "MACOSX_DEPLOYMENT_TARGET")
+              (string-trim
+               (shell-command-to-string "sw_vers -productVersion")))))
+
 ;; start the server
 (server-start)
 
