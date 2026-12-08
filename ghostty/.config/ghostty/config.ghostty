@@ -1,0 +1,146 @@
+# Ghostty — shared macOS and Linux configuration
+#
+# Location: ~/.config/ghostty/config.ghostty
+# Older Ghostty versions use "config" instead.
+#
+# Documentation:
+# https://ghostty.org/docs/config
+# https://ghostty.org/docs/config/reference
+# https://ghostty.org/docs/config/keybind
+
+# -------------------------------------------------------
+# Typography
+# -------------------------------------------------------
+
+# JetBrains Mono is bundled with Ghostty.
+font-family = JetBrains Mono
+font-size = 13
+
+# -------------------------------------------------------
+# Appearance
+# -------------------------------------------------------
+
+# theme = Everforest Dark Hard
+theme = Everforest Dark Hard
+
+# Light themes to try:
+#   Everforest Light Hard
+#   Gruvbox Light Hard
+#   Kanagawa Lotus
+#   Catppuccin Latte
+#   Rose Pine Dawn
+#   Modus Operandi
+#   Atelier Seaside Light
+
+# Alternative dark themes to try:
+#   Kanagawa Dragon      - understated, organic, charcoal
+#   Tokyo Night Storm    - cool blues, crisp accents
+#   Gruvbox Dark Hard    - warm, earthy, retro
+#   Catppuccin Mocha     - modern, soft pastel accents
+#   Duskfox              - muted purple-gray
+#   Nord                 - cool, Arctic-inspired palette
+
+# Automatic light/dark switching based on system appearance:
+# theme = dark:Everforest Dark Hard,light:Everforest Light Hard
+
+# Browse and preview available themes:
+#   ghostty +list-themes
+#
+# Theme names may vary between Ghostty releases.
+# Use the exact name reported by the theme browser.
+
+# -------------------------------------------------------
+# Keyboard
+# -------------------------------------------------------
+
+# Treat the macOS Option key as Alt/Meta for Bash,
+# Readline, Emacs, and other terminal applications.
+# This setting has no effect on Linux.
+macos-option-as-alt = true
+
+# Alternatively, retain the right Option key for entering
+# special characters:
+# macos-option-as-alt = left
+
+# Retain Ghostty's default keybindings.
+#
+# Standard Bash/Readline shortcuts:
+#   Ctrl+A     Beginning of line
+#   Ctrl+E     End of line
+#   Ctrl+R     Reverse history search
+#   Ctrl+W     Delete previous word
+#   Ctrl+U     Delete to beginning of line
+#   Ctrl+K     Delete to end of line
+#   Alt+B      Move backward one word
+#   Alt+F      Move forward one word
+#   Alt+D      Delete next word
+#
+# Copy/paste:
+#   macOS: Cmd+C / Cmd+V
+#   Linux: Ctrl+Shift+C / Ctrl+Shift+V
+#
+# If a Ghostty keybinding conflicts with a shell shortcut,
+# explicitly unbind that shortcut.
+#
+# Example:
+# keybind = alt+x=unbind
+#
+# XFCE window manager shortcuts take precedence over
+# Ghostty shortcuts.
+
+# -------------------------------------------------------
+# Local overrides
+# -------------------------------------------------------
+
+# Optional machine-specific settings.
+# Keep this file out of version control.
+config-file = ?local.config
+
+# Optional active theme selection for a future theme
+# switching utility. Keep this file out of version control.
+# config-file = ?theme.config
+
+# -------------------------------------------------------
+# Maintenance and troubleshooting
+# -------------------------------------------------------
+
+# Reload configuration:
+#   macOS: Cmd+Shift+,
+#   Linux: Ctrl+Shift+,
+#
+# Inspect effective configuration:
+#   ghostty +show-config
+#
+# Browse available themes:
+#   ghostty +list-themes
+#
+# Inspect available fonts:
+#   ghostty +list-fonts
+#
+# Inspect default keybindings:
+#   ghostty +list-keybinds --default
+#
+# Ensure Bash uses Emacs-style Readline bindings:
+#   set -o emacs
+#
+# To make this persistent, add it to ~/.bashrc.
+
+# -------------------------------------------------------
+# Design principles
+# -------------------------------------------------------
+
+# - Maintain a shared configuration across macOS and Linux.
+# - Prefer bundled fonts and themes to external dependencies.
+# - Let the terminal own its color palette.
+# - Avoid base16-shell and other presentation-related shell
+#   initialization side effects, particularly over SSH.
+# - Preserve existing Bash and Readline muscle memory.
+# - Preserve native desktop integration.
+# - Retain default shell integration and keybindings.
+# - Avoid unnecessary visual effects and customization.
+# - Keep machine-specific settings separate.
+#
+# Add configuration only to solve actual problems.
+#
+# This configuration has not been runtime-tested.
+# Verify theme availability using the built-in theme browser.

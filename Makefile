@@ -1,7 +1,7 @@
 # Makefile to install dotfiles. Requires GNU Stow.
 
 .DEFAULT_GOAL := help
-PACKAGES      := bash emacs
+PACKAGES      := bash emacs ghostty
 
 .PHONY: install
 install: ## Restow dotfile 'packages' into your '$HOME' dir
